@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mirrorball Productions - Pitch Deck</title>
+    
+    <script>
+        /* ------------------------------------------------------------------
+           STEP 1: EDIT YOUR TEXT BELOW 
+           Just change the words inside the "quotation marks".
+           Keep the quotes there!
+        ------------------------------------------------------------------ */
+
+        const CONTENT = {
+            // SLIDE 1: OPENING
+            slide1_subtitle: "Mirrorball Productions Limited",
+            slide1_title: "CIRQUE <br>EXTRAVAGANZA",
+            slide1_tagline: "BEYOND IMAGINATION",
+
+            // SLIDE 2: THE ADVANTAGE
+            slide2_title: "The Ultimate Variety Format",
+            slide2_box1_title: "NON-STOP PACE",
+            slide2_box1_text: "A rapidly shifting program that keeps every student captivated and on the edge of their seat throughout.",
+            slide2_box2_title: "FULLY BRANDED",
+            slide2_box2_text: "We integrate your school house colors and logos directly into our digital light acts.",
+            slide2_box3_title: "TURNKEY DELIVERY",
+            slide2_box3_text: "We bring our own sound, lighting, and stage management to guarantee a flawless show.",
+
+            // SLIDE 3: CYR WHEEL
+            slide3_title: "Gravity Defined",
+            slide3_subtitle: "THE CYR WHEEL",
+            slide3_description: "A hypnotic display of centrifugal force. Our performers become human gyroscopes, spinning in perfect harmony with the beat.",
+            slide3_badge: "ELITE ACROBATIC EXCELLENCE",
+
+            // SLIDE 4: CHARACTERS (CLOWN & RINGMASTER)
+            slide_char_title: "Energy & Character",
+            slide_char_clown_title: "COMEDY & SKILL",
+            slide_char_clown_text: "Big Ben brings world-class juggling and extraordinary uni-cycling to life with interactive clowning.",
+            slide_char_ring_title: "THE MASTER OF CEREMONIES",
+            slide_char_ring_text: "Our energetic Ringmaster keeps the show flowing and the atmosphere electric from start to finish.",
+            slide_bespoke_title: "SOMETHING SPECIAL TO SAY?",
+            slide_bespoke_text: "We offer bespoke scripting to weave your school's core values or specific event messages directly into the performance.",
+
+            // SLIDE 5: THE MIRRORBALL
+            slide4_title: "THE MIRRORBALL ACT",
+            slide4_subtitle: "OUR SIGNATURE STATEMENT",
+            slide4_description: "As the shimmering sphere begins to turn, thousands of light beams explode across the room. It’s not just an act—it’s an immersive transformation of your school’s space.",
+            slide4_footer: "THE MOMENT EVERYONE WAITS FOR.",
+
+            // SLIDE 6: DIGITAL LIGHT
+            slide5_title: "Digital Brilliance",
+            slide5_description: "We paint the air with light. Using high-definition LED technology, we weave your school’s identity into the very fabric of our performance.",
+            slide5_box_title: "BRANDED POI <br>PERFORMANCE",
+            slide5_box_text: "Your logos. Your colors. Your motto. Displayed in mid-air through LED light art.",
+
+            // SLIDE 7: CONTACT
+            slide8_title: "LET'S SHINE",
+            slide8_tagline: "BOOK THE SPECTACLE",
+            slide8_email: "info@mirrorballproductionsltd.com",
+            slide8_web: "www.mirrorballproductionsltd.com",
+            slide8_footer: "Pulsating with excellence since 2014"
+        };
+
+        /* ------------------------------------------------------------------
+           STEP 2: ADD YOUR IMAGES HERE
+           Make sure the names match the files on your SD card.
+        ------------------------------------------------------------------ */
+        
+        const IMAGES = {
+            cyr_wheel: "CYRwheel.jpg",
+            clown: "BigBen.jpg",        // Image for Big Ben
+            ringmaster: "ringmaster.jpg", // Image for the Ringmaster
+            mirrorball_act: "mirrorball.jpg",
+            led_show: "ledshow.jpg",
+            crew_photo: "crew.jpg"
+        };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #FFD700; --neon-pink: #FF00CC; --neon-cyan: #00CCFF;
+            --neon-purple: #9D00FF; --deep-space: #050112;
+        }
+        * { box-sizing: border-box; }
+        body { background-color: #000; margin: 0; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: 'Montserrat', sans-serif; }
+        
+        @keyframes bgShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        .presentation-scaler { width: 1280px; height: 720px; position: relative; transform-origin: center center; }
+        
+        .slide-container {
+            width: 100%; height: 100%;
+            background: linear-gradient(-45deg, #050112, #1a0b2e, #0a1c2e, #050112);
+            background-size: 400% 400%; animation: bgShift 15s ease infinite;
+            color: #fff; position: absolute; top: 0; left: 0; overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.9); border: 1px solid rgba(255,255,255,0.05);
+            opacity: 0; visibility: hidden; pointer-events: none; 
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(1.05);
+        }
+        .slide-container.active { opacity: 1; visibility: visible; pointer-events: auto; transform: scale(1); z-index: 10; }
+
+        .prism-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.1) 1px, transparent 0); background-size: 30px 30px; mask-image: radial-gradient(circle at center, black, transparent 80%); z-index: 2; pointer-events: none; }
+        .sparkle { position: absolute; width: 4px; height: 4px; background: white; border-radius: 50%; filter: blur(1px); animation: flicker var(--d) infinite ease-in-out; }
+        @keyframes flicker { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.8; } }
+
+        .content-area { position: relative; z-index: 10; flex: 1; display: flex; flex-direction: column; padding: 60px 100px; height: 100%; justify-content: center; }
+        h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; text-transform: uppercase; margin: 0; letter-spacing: 3px; }
+        h1 { font-size: 110px; line-height: 0.85; text-shadow: 0 0 40px var(--neon-pink); }
+        h2 { font-size: 60px; border-left: 10px solid var(--neon-pink); padding-left: 25px; margin-bottom: 25px; }
+        h3 { font-size: 30px; color: var(--gold); margin-bottom: 15px; }
+        p { font-size: 18px; line-height: 1.5; font-weight: 300; }
+        
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,0.1); border-radius: 30px; padding: 30px; }
+        .image-frame { border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.2); height: 100%; background: rgba(255,255,255,0.05); }
+        .image-frame img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .char-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; height: 450px; width: 100%; }
+        
+        .controls-hint { position: fixed; bottom: 20px; right: 20px; background: rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 50px; font-size: 11px; z-index: 100; color: #fff; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+<div class="presentation-scaler" id="scaler"></div>
+
+<div class="controls-hint">Arrows / Space to Present</div>
+
+<script>
+    const scaler = document.getElementById('scaler');
+    
+    // THE TEMPLATE ENGINE
+    const slidesHTML = `
+        <div class="slide-container active">
+            <div class="prism-overlay"></div>
+            <div class="content-area" style="text-align:center; align-items:center;">
+                <p style="letter-spacing:10px; color:var(--gold); font-weight:700;">${CONTENT.slide1_subtitle}</p>
+                <h1>${CONTENT.slide1_title}</h1>
+                <p style="font-size:30px; letter-spacing:8px; margin-top:20px;">${CONTENT.slide1_tagline}</p>
+            </div>
+        </div>
+
+        <div class="slide-container">
+            <div class="content-area">
+                <h2>${CONTENT.slide2_title}</h2>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+                    <div class="glass-card" style="text-align:center;"><h3>${CONTENT.slide2_box1_title}</h3><p>${CONTENT.slide2_box1_text}</p></div>
+                    <div class="glass-card" style="text-align:center;"><h3>${CONTENT.slide2_box2_title}</h3><p>${CONTENT.slide2_box2_text}</p></div>
+                    <div class="glass-card" style="text-align:center;"><h3>${CONTENT.slide2_box3_title}</h3><p>${CONTENT.slide2_box3_text}</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-container">
+            <div class="content-area">
+                <div class="two-col">
+                    <div class="image-frame" style="height:450px;"><img src="${IMAGES.cyr_wheel}"></div>
+                    <div>
+                        <h2>${CONTENT.slide3_title}</h2>
+                        <h3>${CONTENT.slide3_subtitle}</h3>
+                        <p>${CONTENT.slide3_description}</p>
+                        <div class="glass-card" style="margin-top:20px; padding:20px; color:var(--neon-cyan); font-weight:700;">${CONTENT.slide3_badge}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-container">
+            <div class="content-area">
+                <div class="two-col">
+                    <div>
+                        <h2>${CONTENT.slide_char_title}</h2>
+                        <h3 style="color:#fff;">${CONTENT.slide_char_clown_title}</h3>
+                        <p style="margin-bottom:15px;">${CONTENT.slide_char_clown_text}</p>
+                        <h3 style="color:#fff;">${CONTENT.slide_char_ring_title}</h3>
+                        <p>${CONTENT.slide_char_ring_text}</p>
+                        
+                        <div class="glass-card" style="margin-top:25px; border:1px solid var(--neon-pink); padding:20px;">
+                            <h3 style="color:var(--neon-pink); margin-bottom:10px;">${CONTENT.slide_bespoke_title}</h3>
+                            <p style="font-size:16px;">${CONTENT.slide_bespoke_text}</p>
+                        </div>
+                    </div>
+                    <div class="char-grid">
+                        <div class="image-frame"><img src="${IMAGES.clown}"></div>
+                        <div class="image-frame"><img src="${IMAGES.ringmaster}"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-container" style="background: radial-gradient(circle, #2e0b1a, #050112);">
+            <div id="sparkle-container"></div>
+            <div class="content-area" style="text-align:center; align-items:center;">
+                <h1>${CONTENT.slide4_title}</h1>
+                <h3>${CONTENT.slide4_subtitle}</h3>
+                <div class="two-col" style="margin-top:40px; text-align:left;">
+                    <div class="glass-card" style="border:1px solid var(--gold);"><p>${CONTENT.slide4_description}</p><p style="color:var(--gold); font-weight:700; margin-top:20px;">${CONTENT.slide4_footer}</p></div>
+                    <div class="image-frame" style="height:350px;"><img src="${IMAGES.mirrorball_act}"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-container">
+            <div class="content-area">
+                <h2>${CONTENT.slide5_title}</h2>
+                <div class="two-col">
+                    <div><p>${CONTENT.slide5_description}</p><div class="glass-card" style="margin-top:20px;"><h3>${CONTENT.slide5_box_title}</h3><p>${CONTENT.slide5_box_text}</p></div></div>
+                    <div class="image-frame" style="height:450px;"><img src="${IMAGES.led_show}"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-container">
+            <div class="content-area" style="text-align:center; align-items:center;">
+                <h1>${CONTENT.slide8_title}</h1>
+                <h3>${CONTENT.slide8_tagline}</h3>
+                <div class="glass-card" style="margin-top:40px; width:600px;">
+                    <p style="font-size:24px;">${CONTENT.slide8_email}</p>
+                    <p style="font-size:24px;">${CONTENT.slide8_web}</p>
+                </div>
+                <p style="margin-top:40px; opacity:0.5;">${CONTENT.slide8_footer}</p>
+            </div>
+        </div>
+    `;
+
+    scaler.innerHTML = slidesHTML;
+
+    // SCALING & NAVIGATION
+    let current = 0;
+    const slides = document.querySelectorAll('.slide-container');
+    function setScale() { const scale = Math.min(window.innerWidth/1280, window.innerHeight/720); scaler.style.transform = `scale(${scale})`; }
+    function show(idx) { 
+        if(idx >= slides.length) idx = 0; if(idx < 0) idx = slides.length - 1;
+        current = idx; slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    }
+    window.addEventListener('keydown', (e) => { if(e.key === 'ArrowRight' || e.key === ' ') show(current+1); if(e.key === 'ArrowLeft') show(current-1); });
+    window.addEventListener('resize', setScale);
+    setScale();
+
+    // SPARKLES
+    const sc = document.getElementById('sparkle-container');
+    if(sc) {
+        for(let i=0; i<40; i++) {
+            const s = document.createElement('div'); s.className = 'sparkle';
+            s.style.left = Math.random()*100+'%'; s.style.top = Math.random()*100+'%';
+            s.style.setProperty('--d', (2+Math.random()*3)+'s'); sc.appendChild(s);
+        }
+    }
+</script>
+
+</body>
+</html>
